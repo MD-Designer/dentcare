@@ -1,6 +1,6 @@
 import { Route, Routes } from "react-router-dom";
 import HomePage from "@/pages/HomePage";
-import Navbar from "@/components/layout/Navbar";
+import Navbar from "@/shared/components/layout/Navbar";
 
 const App = () => {
   return (

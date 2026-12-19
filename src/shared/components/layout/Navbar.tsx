@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { ShoppingBag } from "lucide-react";
-import { Modal } from "@/components/ui/Modal";
+import { Modal } from "@/shared/components/ui/Modal";
 import { Cart } from "@/features/appointments/components/Cart";
 import { useCartStore } from "@/features/appointments/store/cartStore";
 
