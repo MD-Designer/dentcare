@@ -72,7 +72,7 @@ The backend is organized into modular components to keep business logic maintain
 ### 1. Clone the repository
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/MD-Designer/dentcare
 cd dental-appointment
 ```
 
