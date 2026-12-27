@@ -5,10 +5,10 @@ import type { NavLink } from "@/types";
 
 const navLinks: NavLink[] = [
   { label: "Home", href: "/" },
-  { label: "Our Doctors", href: "#doctors" },
-  { label: "Treatments", href: "#services" },
-  { label: "About Us", href: "#about" },
-  { label: "Contact", href: "#contact" },
+  { label: "Our Doctors", href: "doctors" },
+  { label: "Treatments", href: "services" },
+  { label: "About Us", href: "about" },
+  { label: "Contact", href: "contact" },
 ];
 
 const Navbar = () => {

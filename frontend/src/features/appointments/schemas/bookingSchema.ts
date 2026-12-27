@@ -15,9 +15,7 @@ export const bookingSchema = z.object({
 
       return !Number.isNaN(selectedDate.getTime()) && selectedDate >= today;
     }, "Date cannot be in the past"),
-  time: z
-    .string()
-    .regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Time must be in HH:mm format"),
+  time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Please select a time"),
 });
 
 export type BookingFormData = z.infer<typeof bookingSchema>;

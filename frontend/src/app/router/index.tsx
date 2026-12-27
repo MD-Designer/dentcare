@@ -1,21 +1,43 @@
 import { createBrowserRouter } from "react-router-dom";
 import { RootLayout } from "../layouts/RootLayout";
-import HomePage from "@/pages/HomePage";
-import DoctorsPage from "@/pages/DoctorsPage";
-import BookingPage from "@/pages/BookingPage";
-import AppointmentsPage from "@/pages/AppointmentsPage";
-import NotfoundPage from "@/pages/NotfoundPage";
+import ErrorPage from "@/pages/ErrorPage";
 
 export const router = createBrowserRouter([
   {
     path: "/",
     element: <RootLayout />,
+    errorElement: <ErrorPage />,
     children: [
-      { index: true, element: <HomePage /> },
-      { path: "doctors", element: <DoctorsPage /> },
-      { path: "booking", element: <BookingPage /> },
-      { path: "appointments", element: <AppointmentsPage /> },
-      { path: "*", element: <NotfoundPage /> },
+      {
+        index: true,
+        lazy: async () => ({
+          Component: (await import("@/pages/HomePage")).default,
+        }),
+      },
+      {
+        path: "doctors",
+        lazy: async () => ({
+          Component: (await import("@/pages/DoctorsPage")).default,
+        }),
+      },
+      {
+        path: "booking",
+        lazy: async () => ({
+          Component: (await import("@/pages/BookingPage")).default,
+        }),
+      },
+      {
+        path: "appointments",
+        lazy: async () => ({
+          Component: (await import("@/pages/AppointmentsPage")).default,
+        }),
+      },
+      {
+        path: "*",
+        lazy: async () => ({
+          Component: (await import("@/pages/NotFoundPage")).default,
+        }),
+      },
     ],
   },
 ]);
