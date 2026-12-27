@@ -1,4 +1,4 @@
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { doctors } from "@/features/doctors";
 import { bookingSchema, type BookingFormData } from "../schemas/bookingSchema";
@@ -21,17 +21,17 @@ export const BookingForm = ({ defaultDoctorId }: BookingFormProps) => {
     register,
     handleSubmit,
     reset,
-    watch,
     setValue,
+    control,
     formState: { errors },
   } = useForm<BookingFormData>({
     resolver: zodResolver(bookingSchema),
     defaultValues: { doctorId: defaultDoctorId ?? "" },
   });
 
-  const doctorId = watch("doctorId");
-  const date = watch("date");
-  const selectedTime = watch("time");
+  const doctorId = useWatch({ control, name: "doctorId" });
+  const date = useWatch({ control, name: "date" });
+  const selectedTime = useWatch({ control, name: "time" });
 
   const availableSlots =
     doctorId && date ? getAvailableSlots(appointments, doctorId, date) : [];
