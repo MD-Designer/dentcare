@@ -11,12 +11,12 @@ export const WhyUsSection = () => (
     <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 lg:grid-cols-2">
       <Reveal className="relative">
         <ImageWithFallback
-          src="/images/clinic.webp"
+          src={`${import.meta.env.BASE_URL}images/clinic.webp`}
           alt="Our modern dental clinic"
           className="h-[420px] w-full rounded-[2rem] shadow-2xl shadow-emerald-900/15"
         />
         <ImageWithFallback
-          src="/images/care.png"
+          src={`${import.meta.env.BASE_URL}images/care.png`}
           alt="A dentist caring for a patient"
           className="absolute -bottom-8 -right-4 hidden h-48 w-48 rounded-3xl border-8 border-emerald-50 shadow-xl sm:block"
         />
