@@ -1,6 +1,7 @@
 import { createBrowserRouter } from "react-router-dom";
 import { RootLayout } from "../layouts/RootLayout";
 import ErrorPage from "@/pages/ErrorPage";
+import { ProtectedRoute } from "@/features/auth";
 
 export const router = createBrowserRouter([
   {
@@ -27,10 +28,21 @@ export const router = createBrowserRouter([
         }),
       },
       {
-        path: "appointments",
+        path: "login",
         lazy: async () => ({
-          Component: (await import("@/pages/AppointmentsPage")).default,
+          Component: (await import("@/pages/LoginPage")).default,
         }),
+      },
+      {
+        element: <ProtectedRoute />,
+        children: [
+          {
+            path: "appointments",
+            lazy: async () => ({
+              Component: (await import("@/pages/AppointmentsPage")).default,
+            }),
+          },
+        ],
       },
       {
         path: "*",
